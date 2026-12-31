@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react'
 import { useAuth } from '../contexts/AuthContext'
 import axios from 'axios'
 
-// Ensure axios base URL is set
-axios.defaults.baseURL = axios.defaults.baseURL || 'http://localhost:5000'
+// Rely on AuthContext baseURL (same-origin in production)
+axios.defaults.baseURL = axios.defaults.baseURL ?? (import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : ''))
 
 export default function Profile() {
   const { user } = useAuth()

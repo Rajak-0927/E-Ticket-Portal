@@ -401,9 +401,19 @@ const seedDatabase = async () => {
   }
 };
 
+// Auto-seed once on fresh cloud database when events collection is empty
+const seedIfEmpty = async () => {
+  const admin = await createAdminUser();
+  const count = await Event.countDocuments();
+  if (count === 0) {
+    console.log('Empty database detected — seeding initial events...');
+    await seedEvents(admin._id);
+  }
+};
+
 // Run if called directly
 if (require.main === module) {
   seedDatabase();
 }
 
-module.exports = { seedDatabase, sampleEvents, generateSeatLayout };
+module.exports = { seedDatabase, seedIfEmpty, sampleEvents, generateSeatLayout };

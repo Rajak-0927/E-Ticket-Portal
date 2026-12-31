@@ -4,8 +4,10 @@ const cors = require('cors');
 const rateLimit = require('express-rate-limit');
 const path = require('path');
 require('dotenv').config();
+const { seedIfEmpty } = require('./seeds/seedData');
 
 const app = express();
+app.set('trust proxy', 1);
 
 // Rate limiting
 const limiter = rateLimit({
@@ -14,13 +16,20 @@ const limiter = rateLimit({
 });
 
 // Middleware
-app.use(limiter);
+app.use('/api', limiter);
 app.use(cors());
 app.use(express.json());
 
-// Database connection
+// Database connection & auto-seed on empty cloud DB
 mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/eticket-booking')
-  .then(() => console.log('MongoDB connected'))
+  .then(async () => {
+    console.log('MongoDB connected');
+    try {
+      await seedIfEmpty();
+    } catch (seedErr) {
+      console.error('Auto-seed warning:', seedErr.message);
+    }
+  })
   .catch((err) => console.error('MongoDB connection error:', err.message));
 
 // API Routes

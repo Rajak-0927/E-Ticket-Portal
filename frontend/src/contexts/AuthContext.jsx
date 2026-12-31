@@ -1,8 +1,8 @@
 import { createContext, useContext, useReducer, useEffect } from 'react'
 import axios from 'axios'
 
-// Set axios base URL and initial token synchronously if present
-axios.defaults.baseURL = 'http://localhost:5000'
+// Set axios base URL (same-origin in production unless VITE_API_URL is set) and initial token synchronously
+axios.defaults.baseURL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '')
 const storedToken = localStorage.getItem('token')
 if (storedToken) {
   axios.defaults.headers.common['Authorization'] = `Bearer ${storedToken}`
