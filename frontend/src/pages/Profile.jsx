@@ -69,7 +69,7 @@ TICKET DETAILS
 Booking ID: ${ticketData.bookingId}
 Event: ${ticketData.eventTitle}
 Date: ${new Date(ticketData.eventDate).toLocaleString()}
-Venue: ${ticketData.venue}
+Venue: ${formatVenue(ticketData.venue)}
 Customer: ${ticketData.customerName}
 Email: ${ticketData.customerEmail}
 

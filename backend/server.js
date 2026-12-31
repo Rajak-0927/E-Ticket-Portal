@@ -10,7 +10,7 @@ const app = express();
 // Rate limiting
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100 // limit each IP to 100 requests per windowMs
+  max: process.env.NODE_ENV === 'production' ? 300 : 2000 // generous limit in dev
 });
 
 // Middleware
@@ -19,7 +19,9 @@ app.use(cors());
 app.use(express.json());
 
 // Database connection
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/eticket-booking');
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/eticket-booking')
+  .then(() => console.log('MongoDB connected'))
+  .catch((err) => console.error('MongoDB connection error:', err.message));
 
 // API Routes
 app.use('/api/auth', require('./routes/auth'));

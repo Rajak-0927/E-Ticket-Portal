@@ -39,8 +39,9 @@ function App() {
       <div className="fixed inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-900/95 via-purple-900/95 to-gray-900/95"></div>
         <img 
-          src="https://images.unsplash.com/photo-1489599904472-84978f312f2e?w=1920&h=1080&fit=crop&crop=center"
+          src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=1920&h=1080&fit=crop&crop=center"
           alt="Theater background"
+          onError={(e) => { e.currentTarget.style.display = 'none' }}
           className="w-full h-full object-cover opacity-20"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-gray-900/50 via-transparent to-gray-900/30"></div>

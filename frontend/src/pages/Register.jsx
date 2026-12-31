@@ -22,7 +22,7 @@ export default function Register() {
       const result = await registerUser(data)
       if (result.success) {
         toast.success('Registration successful!')
-        navigate(data.role === 'admin' ? '/admin' : '/')
+        navigate(data.role === 'admin' ? '/admin/dashboard' : '/')
       } else {
         toast.error(result.message)
       }

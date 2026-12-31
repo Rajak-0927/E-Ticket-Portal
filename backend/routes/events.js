@@ -221,4 +221,45 @@ function generateSeatLayout() {
   return seats;
 }
 
+/**
+ * @route   PUT /api/events/:id
+ * @desc    Update event (Admin only)
+ * @access  Private/Admin
+ */
+router.put('/:id', protect, adminOnly, async (req, res) => {
+  try {
+    const allowedUpdates = ['title', 'description', 'category', 'releaseDate', 'dateTime', 'venue', 'image', 'isActive'];
+    const updates = {};
+    allowedUpdates.forEach((field) => {
+      if (req.body[field] !== undefined) {
+        updates[field] = req.body[field];
+      }
+    });
+
+    const event = await Event.findByIdAndUpdate(req.params.id, updates, {
+      new: true,
+      runValidators: true
+    });
+
+    if (!event) {
+      return res.status(404).json({
+        success: false,
+        message: 'Event not found'
+      });
+    }
+
+    res.json({
+      success: true,
+      message: 'Event updated successfully',
+      event
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Server error',
+      error: error.message
+    });
+  }
+});
+
 module.exports = router;

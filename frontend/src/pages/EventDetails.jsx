@@ -38,10 +38,10 @@ export default function EventDetails() {
 
   if (error || !event) {
     return (
-      <div className="text-center py-12">
-        <p className="text-red-600 mb-4">Event not found or error loading event details.</p>
-        <Link to="/events" className="text-blue-600 hover:underline">
-          ← Back to Events
+      <div className="text-center py-12 space-y-4">
+        <p className="text-red-600 font-medium">Event not found or this event link has expired.</p>
+        <Link to="/events" className="inline-block bg-blue-600 text-white px-5 py-2 rounded-md hover:bg-blue-700">
+          ← Browse Available Events
         </Link>
       </div>
     );
@@ -80,12 +80,12 @@ export default function EventDetails() {
       <div className="bg-white rounded-lg shadow-md overflow-hidden">
         <div className="md:flex">
           <div className="md:w-1/3">
-            <div className="h-64 md:h-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center">
+            <div className="h-80 md:h-full bg-slate-950 flex items-center justify-center overflow-hidden">
               {event.image ? (
                 <img 
                   src={event.image} 
                   alt={event.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               ) : (
                 <div className="text-white text-center">
@@ -102,6 +102,11 @@ export default function EventDetails() {
                 <span className="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">
                   {event.category}
                 </span>
+                {event.releaseDate && (
+                  <span className="ml-2 px-3 py-1 bg-indigo-100 text-indigo-800 text-sm rounded-full">
+                    Release Date: {format(new Date(event.releaseDate), 'MMM dd, yyyy')}
+                  </span>
+                )}
                 <h1 className="text-3xl font-bold mt-2 mb-2">{event.title}</h1>
               </div>
               {isEventPast && (

@@ -71,44 +71,16 @@ const theaterAdminOnly = (req, res, next) => {
   }
 };
 
-module.exports = { protect, generateToken, adminOnly, theaterAdminOnly };
-
-// Theater admin access
-exports.theaterAdminOnly = (req, res, next) => {
-  if (req.user.role !== 'theater_admin') {
-    return res.status(403).json({
-      success: false,
-      message: 'Access denied. Theater admin privileges required.'
-    });
-  }
-  next();
-};
-
 // Admin or theater admin access
-exports.adminOrTheaterAdmin = (req, res, next) => {
-  if (!['admin', 'theater_admin'].includes(req.user.role)) {
+const adminOrTheaterAdmin = (req, res, next) => {
+  if (req.user && ['admin', 'theater_admin'].includes(req.user.role)) {
+    next();
+  } else {
     return res.status(403).json({
       success: false,
       message: 'Access denied. Admin or theater admin privileges required.'
     });
   }
-  next();
 };
 
-// Generate JWT token
-exports.generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRE
-  });
-};
-
-// Admin only access
-exports.adminOnly = (req, res, next) => {
-  if (req.user.role !== 'admin') {
-    return res.status(403).json({
-      success: false,
-      message: 'Access denied. Admin privileges required.'
-    });
-  }
-  next();
-};
+module.exports = { protect, generateToken, adminOnly, theaterAdminOnly, adminOrTheaterAdmin };

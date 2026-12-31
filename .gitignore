@@ -69,7 +69,8 @@ dist
 
 # Gatsby files
 .cache/
-public
+# Note: keep Vite frontend/public/posters tracked
+public/bundles/
 
 # Storybook build outputs
 .out

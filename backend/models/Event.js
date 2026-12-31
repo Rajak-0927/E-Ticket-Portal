@@ -64,6 +64,7 @@ const eventSchema = new mongoose.Schema({
   totalSeats: { type: Number, required: true },
   availableSeats: { type: Number, required: true },
   image: { type: String },
+  releaseDate: { type: Date },
   isActive: { type: Boolean, default: true },
   createdBy: {
     type: mongoose.Schema.Types.ObjectId,

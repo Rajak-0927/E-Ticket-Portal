@@ -4,7 +4,8 @@ const bookingSchema = new mongoose.Schema({
   bookingId: {
     type: String,
     unique: true,
-    required: true
+    required: true,
+    default: () => 'BK' + Date.now() + Math.random().toString(36).substr(2, 5).toUpperCase()
   },
   user: {
     type: mongoose.Schema.Types.ObjectId,
@@ -50,17 +51,21 @@ const bookingSchema = new mongoose.Schema({
     default: Date.now
   },
   expiresAt: {
-    type: Date,
-    default: () => new Date(Date.now() + 15 * 60 * 1000) // 15 minutes
+    type: Date
   }
 }, {
   timestamps: true
 });
 
-// Generate booking ID before saving
+// Generate booking ID and pending TTL expiry before saving
 bookingSchema.pre('save', function() {
   if (!this.bookingId) {
     this.bookingId = 'BK' + Date.now() + Math.random().toString(36).substr(2, 5).toUpperCase();
+  }
+  if (this.status === 'PENDING' && !this.expiresAt) {
+    this.expiresAt = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes
+  } else if (this.status === 'CONFIRMED') {
+    this.expiresAt = undefined;
   }
 });
 

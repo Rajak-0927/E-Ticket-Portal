@@ -23,7 +23,7 @@ const fetchEvents = async ({ category, city, search, page = 1, lat, lng }) => {
 
 // Theater background images
 const theaterBackgrounds = [
-  'https://images.unsplash.com/photo-1489599904472-84978f312f2e?w=800&h=400&fit=crop',
+  'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=800&h=400&fit=crop',
   'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=800&h=400&fit=crop',
   'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=800&h=400&fit=crop',
   'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=400&fit=crop',
@@ -241,12 +241,12 @@ export default function Events() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {data?.events?.map((event) => (
               <div key={event._id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-                <div className="h-48 bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center relative overflow-hidden">
+                <div className="h-72 bg-slate-950 flex items-center justify-center relative overflow-hidden">
                   {event.image ? (
                     <img 
                       src={event.image} 
                       alt={event.title}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain"
                     />
                   ) : (
                     <>
@@ -280,9 +280,14 @@ export default function Events() {
                   <h3 className="text-lg font-semibold mb-2 line-clamp-2">{event.title}</h3>
                   
                   <div className="space-y-2 text-sm text-gray-600">
+                    {event.releaseDate && (
+                      <div className="text-xs font-medium text-indigo-700 bg-indigo-50 inline-block px-2 py-0.5 rounded">
+                        Released: {format(new Date(event.releaseDate), 'MMM dd, yyyy')}
+                      </div>
+                    )}
                     <div className="flex items-center">
                       <Calendar className="w-4 h-4 mr-2" />
-                      {format(new Date(event.dateTime), 'MMM dd, yyyy • h:mm a')}
+                      Show: {format(new Date(event.dateTime), 'MMM dd, yyyy • h:mm a')}
                     </div>
                     <div className="flex items-center">
                       <MapPin className="w-4 h-4 mr-2" />

@@ -1,8 +1,12 @@
 import { createContext, useContext, useReducer, useEffect } from 'react'
 import axios from 'axios'
 
-// Set axios base URL
+// Set axios base URL and initial token synchronously if present
 axios.defaults.baseURL = 'http://localhost:5000'
+const storedToken = localStorage.getItem('token')
+if (storedToken) {
+  axios.defaults.headers.common['Authorization'] = `Bearer ${storedToken}`
+}
 
 const AuthContext = createContext()
 
@@ -95,6 +99,7 @@ export function AuthProvider({ children }) {
   const login = async (email, password, role = 'user') => {
     try {
       const response = await axios.post('/api/auth/login', { email, password, role })
+      axios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`
       dispatch({ type: 'LOGIN_SUCCESS', payload: response.data })
       return { success: true }
     } catch (error) {
@@ -108,6 +113,7 @@ export function AuthProvider({ children }) {
   const register = async (userData) => {
     try {
       const response = await axios.post('/api/auth/register', userData)
+      axios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`
       dispatch({ type: 'LOGIN_SUCCESS', payload: response.data })
       return { success: true }
     } catch (error) {
